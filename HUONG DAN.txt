@@ -1,0 +1,53 @@
+﻿BẢN VẼ HIỆN VẬT - HƯỚNG DẪN NHANH
+
+MỞ APP
+  Nháy đúp BanVeHienVat.exe. Lần đầu Windows có thể báo "Windows protected your PC"
+  vì app chưa có chữ ký số: bấm "More info", rồi "Run anyway".
+  Giữ nguyên các folder "app" và "engine" nằm cạnh file exe.
+  Muốn có biểu tượng ngoài màn hình: chuột phải vào file exe, chọn Send to > Desktop.
+
+MÁY CẦN CÓ
+  - Windows 10 hoặc 11, trình duyệt Edge (có sẵn trong Windows)
+  - Blender 5.3
+  - AutoCAD bản đầy đủ (đã thử với 2022, không dùng được AutoCAD LT)
+
+CHUẨN BỊ THƯ MỤC
+  thư mục hiện vật\
+    file thống kê .docx hoặc .xlsx
+    4705\      mỗi vật một folder tên theo mã, bên trong có OBJ, MTL và ảnh texture
+    4738\
+  File OBJ phải tính bằng mm.
+
+5 BƯỚC
+  1. Danh sách vật    Chọn thư mục, đánh dấu vật cần làm. Vật thiếu thông tin thì bấm "Bổ sung".
+  2. Chọn mặt trước   Xem gợi ý, so với ảnh thống kê, đổi mặt nếu cần, rồi chỉnh tư thế:
+                        Xoay   quay hình tròn tại chỗ, sang trái hoặc phải
+                        Lật    nghiêng vật lên hoặc xuống
+                        Quay   quay vật sang trái hoặc phải quanh trục đứng
+                      Giữ nút 1 độ để vật quay liên tục, hoặc kéo chuột ngay trên hình.
+                      Phím 1-6 chọn mặt, trái/phải để xoay, lên/xuống để lật 90 độ,
+                      thêm Shift để đi 1 độ, Enter xác nhận.
+                      "Về mặt gốc" bỏ hết phần đã chỉnh. Nghiêng vật thì số đo trên
+                      bản vẽ đổi theo, xem ở mục "Kích thước theo tư thế này".
+  3. Duyệt nháp       Xem 5 góc, ảnh chụp và ảnh nét, rồi bấm Duyệt.
+  4. Chạy             Khoảng 2 đến 3 phút mỗi vật. Có thể đóng cửa sổ, app vẫn chạy cho xong.
+  5. Kết quả          Xem bản vẽ, mở PDF, DWG, xuất danh sách vật lệch kích thước.
+
+KẾT QUẢ NẰM Ở ĐÂU
+  Mặc định nằm ngay trong thư mục hiện vật:
+    4705\      10 ảnh: 4705_f, _t, _s, _b, _iso và ảnh nét 4705_f_l, _t_l, _s_l, _b_l, _iso_l
+    dwg\       4705.dwg và 4705_l.dwg
+    pdf\       4705.pdf và 4705_l.pdf
+  Muốn lưu chỗ khác: màn hình 1, dòng "Nơi lưu kết quả", bấm "Đổi nơi lưu".
+  DWG liên kết tới ảnh, nên khi gửi DWG phải gửi cả folder ảnh của vật. PDF gửi riêng được.
+  Khi chạy lại một vật, bản vẽ cũ được giữ trong folder .hienvat\ban_cu của nơi lưu.
+
+DỮ LIỆU
+  App chạy hoàn toàn trên máy, không cần tài khoản, không gửi dữ liệu đi đâu.
+  Các lựa chọn của bạn lưu trong folder .hienvat của thư mục hiện vật.
+  File tạm nằm trong %TEMP%\hienvat, dọn bằng nút trong Cài đặt.
+
+KHI CÓ LỖI
+  - Không ghi được DWG hoặc PDF: đóng file đó trong AutoCAD hoặc trình xem PDF, rồi bấm "Chạy lại".
+  - Không tìm thấy Blender hoặc AutoCAD: vào Cài đặt, bấm "Chỉ đường dẫn".
+  - Lỗi khác: gửi file %TEMP%\hienvat\app.log cho người hỗ trợ.

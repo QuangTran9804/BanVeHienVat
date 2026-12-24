@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản vẽ hiện vật</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231c5a84'/%3E%3Cpath d='M8 5h8M9 5c0 3-3.6 4-3.6 8 0 3 2.8 5.4 6.6 5.4s6.6-2.4 6.6-5.4c0-4-3.6-5-3.6-8M5.6 12h12.8' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#e9edf0;--panel:#fff;--ink:#1b262e;--mute:#566570;--line:#cfd8de;--soft:#f3f6f8;--acc:#1c5a84;--acc2:#e2eef6;--good:#23703f;--goodbg:#e3f3e8;--warn:#8a5000;--warnbg:#fcefd6;--bad:#a32d26;--badbg:#fbe5e3}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+h2{font-size:19px;font-weight:600}
+h3{font-size:14px;font-weight:600}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;white-space:nowrap}
+.btn:hover{background:var(--soft);border-color:#aebbc4}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.main:hover{background:#164a6e}
+.btn.big{padding:11px 20px}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #6fa9cf;outline-offset:1px}
+kbd{font:12px/1 "Segoe UI",sans-serif;border:1px solid currentColor;border-radius:4px;padding:2px 5px;opacity:.75}
+
+header{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:stretch;gap:20px;padding:0 20px;flex:none}
+.brand{display:flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap}
+.brand svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.7}
+nav{display:flex;flex:1;justify-content:center}
+nav button{border:0;background:none;padding:15px 16px 12px;border-bottom:3px solid transparent;color:var(--mute);display:flex;gap:8px;align-items:center;white-space:nowrap}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=step]{color:var(--acc);border-color:var(--acc);font-weight:600}
+nav i{font-style:normal;font-size:12px;min-width:21px;height:21px;border-radius:11px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;padding:0 5px}
+nav button[aria-current=step] i{background:var(--acc);border-color:var(--acc);color:#fff}
+header .btn{align-self:center}
+
+main{flex:1;min-height:0;overflow:auto;padding:18px 20px}
+.foot{flex:none;background:var(--panel);border-top:1px solid var(--line);padding:11px 20px;display:flex;align-items:center;gap:12px}
+.foot .sp{flex:1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;white-space:nowrap;background:var(--soft);color:var(--mute)}
+.tag.good{background:var(--goodbg);color:var(--good)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.acc{background:var(--acc2);color:var(--acc)}
+
+/* 1 */
+.src{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;padding:14px 16px;align-items:center;margin-bottom:14px}
+.path{font-size:14px;overflow-wrap:anywhere}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 13px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc);color:var(--acc);font-weight:600}
+.bar input[type=search]{margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:7px 11px;width:230px;background:#fff}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.list th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.list td{padding:8px 12px;border-bottom:1px solid #e4eaee}
+.list tr:last-child td{border-bottom:0}
+.list tbody tr:hover{background:var(--soft)}
+.list img{width:58px;height:44px;object-fit:contain;display:block;background:#fff}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0;display:block}
+.noimg{width:58px;height:44px;border:1px dashed #aebbc4;border-radius:4px}
+
+/* 2,3 */
+.work{display:grid;grid-template-columns:168px minmax(0,1fr) 290px;gap:14px;height:100%;min-height:560px}
+.rail{overflow:auto;padding:8px}
+.rail button{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;width:100%;border:1px solid transparent;background:none;border-radius:6px;padding:6px;text-align:left}
+.rail button:hover{background:var(--soft)}
+.rail button[aria-current=true]{background:var(--acc2);border-color:var(--acc)}
+.rail img{width:46px;height:40px;object-fit:contain;background:#fff;border-radius:3px}
+.rail b{font-weight:600;display:block;line-height:1.2}
+.rail span span{font-size:12.5px;color:var(--mute)}
+.rail .ok{color:var(--good)}
+.mid{display:flex;flex-direction:column;min-height:0;min-width:0}
+.stage{flex:1;min-height:250px;position:relative;overflow:hidden;background:#fff;border-radius:8px 8px 0 0}
+.stage img{position:absolute;inset:0;margin:auto;height:96%;max-width:96%;aspect-ratio:1;object-fit:contain;transition:transform .16s}
+.stage:before,.stage:after{content:"";position:absolute;z-index:1;pointer-events:none}
+.stage:before{left:50%;top:0;bottom:0;border-left:1px dashed #1c5a8455}
+.stage:after{top:50%;left:0;right:0;border-top:1px dashed #1c5a8455}
+.stage .lab{position:absolute;left:12px;top:10px;z-index:2}
+.rot{display:grid;grid-template-columns:auto 132px 92px 58px 92px 132px;gap:6px 8px;align-items:center;justify-content:center;padding:8px 12px;border-top:1px solid var(--line)}.rot .btn{padding:6px 4px}.stage [data-gl]{position:absolute;inset:0}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}@media (max-width:1180px){.rot{grid-template-columns:auto repeat(2,minmax(0,1fr)) 52px repeat(2,minmax(0,1fr));font-size:14px;gap:6px}.rot .btn{white-space:normal;padding:5px 2px}}
+.rot output{min-width:58px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.faces button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px;position:relative;min-width:0}
+.faces button:hover{border-color:#90a7b6}
+.faces button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.faces img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.faces .n{position:absolute;left:6px;bottom:5px;font-size:12px;color:var(--mute)}
+.faces .tag{position:absolute;right:4px;top:4px;font-size:12px;padding:1px 6px}
+aside{overflow:auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+aside img.photo{width:100%;max-height:230px;object-fit:contain;background:#11161a;border-radius:6px;display:block}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;text-align:right}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 14px;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
+.note{padding:10px 12px;border-radius:6px;font-size:14px;background:var(--acc2)}
+.note.warn{background:var(--warnbg)}.note.bad{background:var(--badbg)}
+.views{flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1.15fr;gap:10px;margin-top:10px}
+.views button{grid-column:span 2;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0;position:relative;min-height:190px;overflow:hidden}
+.views button:nth-child(4),.views button:nth-child(5){grid-column:span 3}
+.views button:hover{border-color:var(--acc)}
+.views img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.views span{position:absolute;left:9px;top:6px;font-size:13px;z-index:1;background:#ffffffd9;padding:0 5px;border-radius:3px}
+.cmp{font-size:14px}.cmp th{font-weight:400;color:var(--mute);text-align:right;padding:3px 0}.cmp th:first-child,.cmp td:first-child{text-align:left}.cmp td{text-align:right;padding:3px 0;font-variant-numeric:tabular-nums}
+
+/* 4 */
+.run{max-width:980px;margin:0 auto}
+.total{padding:18px;margin-bottom:14px}
+.track{height:12px;background:#dbe3e8;border-radius:6px;overflow:hidden;margin:12px 0 8px}
+.track div{height:100%;width:0;background:var(--acc);transition:width .2s}
+.job{display:grid;grid-template-columns:62px 150px 1fr 130px;gap:14px;align-items:center;padding:11px 14px;border-bottom:1px solid #e4eaee}
+.job:last-child{border:0}
+.job img{width:62px;height:48px;object-fit:contain}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+/* 5 */
+.res{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;height:100%;min-height:520px}
+.res .rail button{grid-template-columns:46px 1fr}
+.sheet{flex:1;min-height:420px;position:relative;overflow:hidden;background:#7d8a93;border-radius:0 0 8px 8px}
+.sheet img{position:absolute;inset:14px;margin:auto;max-width:calc(100% - 28px);max-height:calc(100% - 28px);background:#fff;box-shadow:0 2px 10px #0005}
+.head{display:flex;gap:10px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+
+dialog{border:0;border-radius:10px;padding:0;color:inherit;max-width:min(94vw,680px);box-shadow:0 12px 50px #0006}
+dialog::backdrop{background:#16202899}
+dialog form{padding:22px;display:grid;gap:14px;width:min(94vw,640px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+label.f input,label.f select{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:15px;color:var(--ink);background:#fff;width:100%}
+.acts{display:flex;justify-content:flex-end;gap:10px}
+#zoom{max-width:96vw}#zoom img{display:block;max-width:92vw;max-height:88vh}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:#26333c;color:#fff;border-radius:6px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+#toast.on{opacity:1}
+@media (max-width:1080px){
+ header{flex-wrap:wrap;gap:0 14px;padding:6px 14px 0}.brand{flex:1}nav{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto}nav button{padding:9px 10px 8px}
+ .work{grid-template-columns:minmax(0,1fr) 250px;height:auto}.work .rail{grid-column:1/-1;display:flex;overflow-x:auto}.rail button{min-width:150px}.stage{min-height:380px}
+ .views button{min-height:210px}.res{grid-template-columns:1fr;height:auto}.res .rail{display:flex;overflow-x:auto}
+}
+@media (max-width:680px){.work{grid-template-columns:1fr}.faces{grid-template-columns:repeat(3,1fr)}.job{grid-template-columns:50px 1fr}.job>*:nth-child(n+3){grid-column:1/-1}.two{grid-template-columns:1fr}.src{grid-template-columns:1fr}.foot{flex-wrap:wrap}main{padding:12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.views img{object-position:52% 50%}.views img.cover{object-fit:cover}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;color:var(--mute);text-align:center;padding:20px 40px;grid-template-columns:minmax(0,560px);overflow-wrap:anywhere}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+.faces button.no{pointer-events:none;aspect-ratio:1;background:var(--soft)}
+.sheet iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.src .where{font-size:13px;color:var(--mute);grid-column:2/-1;margin-top:-6px}
+.row2{display:flex;gap:8px;justify-content:flex-end}
+.rail .bad{color:var(--bad)}.rail .run{color:var(--acc)}
+.job .er{grid-column:2/-1;color:var(--bad);font-size:14px;overflow-wrap:anywhere}
+.list td .btn{padding:5px 11px}
+#lost{position:fixed;inset:0;background:#162028cc;display:none;place-content:center;z-index:20}#lost.on{display:grid}#lost div{background:#fff;padding:28px 32px;border-radius:10px;max-width:440px;text-align:center}
+.views button:nth-child(n):disabled{cursor:default}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M8 3c0 4-5 5-5 11 0 4 4 7 9 7s9-3 9-7c0-6-5-7-5-11M4 12h16"/></svg>Bản vẽ hiện vật</div>
+ <nav id="nav" aria-label="Các bước"></nav>
+ <button class="btn" id="cfg">Cài đặt</button>
+</header>
+<main id="main"></main>
+<div class="foot" id="foot"></div>
+<div id="toast" role="status"></div>
+<div id="lost"><div><h2>App đã dừng</h2><p class="mute" style="margin-top:8px">Hãy đóng cửa sổ này rồi mở lại bằng biểu tượng BanVeHienVat. Các vật đã chọn và đã duyệt vẫn được giữ.</p></div></div>
+<dialog id="dcfg"><form method="dialog" id="fcfg"></form></dialog>
+<dialog id="dinfo"><form method="dialog" id="finfo"></form></dialog>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=v=>v.toFixed(2).replace('.',',');
+const FACES=['+0','-0','+1','-1','+2','-2'],fk=f=>(f[0]=='-'?'m':'p')+f[1],VIEWS=[['f','Trước'],['s','Bên'],['b','Sau'],['t','Trên'],['iso','Iso']];
+let D={v:0,items:[],run:'idle',root:''};const S={step:1,cur:null,filter:'all',q:'',line:false,sheet:'anh'};
+const ST={done:['good','Đã xong'],lines:['warn','Thiếu bản nét'],old:['warn','Bản cũ'],new:['','Chưa làm'],info:['bad','Thiếu thông tin']};
+const kind=o=>o.blocked?'info':o.state,sel=()=>D.items.filter(o=>o.sel&&!o.blocked),cur=()=>sel().find(o=>o.id==S.cur)||sel()[0];
+const dev=o=>o.cmp&&o.cmp.length?Math.max(...o.cmp.map(c=>Math.abs(c[1]/c[2]-1))):0,isDone=o=>o.state=='done';
+const im=(o,k)=>`/img/${encodeURIComponent(o.id)}/${k}?t=${k=='photo'?0:k.length==2&&'pm'.includes(k[0])?o.vt:o.ts}`,ph=(o,c='')=>o.photo?`<img ${c} loading="lazy" src="${im(o,'photo')}" alt="Ảnh thống kê">`:'<div class="noimg"></div>';
+const spin=t=>`<div class="wait"><div class="spin"></div>${t}</div>`;
+let tt;function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+let pend=0,fail=0;
+async function api(a,b={},quiet){pend++;try{const r=await fetch('/api/'+a,{method:'POST',body:JSON.stringify(b)});const j=await r.json();pend--;if(!r.ok){toast(j.error||'Có lỗi',7000);return false}if(!pend&&!act&&j.v>=D.v){D=j;draw()}return true}catch(e){pend--;if(!quiet)lost();return false}}
+function lost(){if(++fail>3)$('#lost').classList.add('on')}
+async function poll(){try{const r=await fetch('/api/state?v='+D.v);if(r.status==200){const j=await r.json();if(!pend&&!act&&j.v>=D.v){D=j;draw()}}else if(r.status!=204)throw 0;fail=0;$('#lost').classList.remove('on')}catch(e){lost()}setTimeout(poll,D.run=='on'||sel().some(o=>o.an=='run'||o.draft=='run')?700:1200)}
+addEventListener('pagehide',()=>navigator.sendBeacon('/api/bye','{}'));
+
+function put(el,h){if(el._h===h)return;const a=document.activeElement,keep=$$('.rail,aside,.tw',el).map(e=>[e.className,e.scrollTop,e.scrollLeft]),top=el.scrollTop;let f=null;if(a&&el.contains(a)){f=a.id?'#'+a.id:null;if(!f)for(const k of['id','face','t','iso','s','f','line','zoom','sheet','go'])if(k in a.dataset){f=`[data-${k}="${CSS.escape(a.dataset[k])}"]`;break}}
+ const pos=a&&a.type=='search'?a.selectionStart:null;el.innerHTML=h;el._h=h;el.scrollTop=top;for(const[c,y,x]of keep){const e=el.getElementsByClassName(c)[0];if(e){e.scrollTop=y;e.scrollLeft=x}}const n=f&&$(f,el);if(n){n.focus({preventScroll:true});if(pos!=null)n.setSelectionRange(pos,pos)}}
+const main=h=>put($('#main'),h),foot=h=>put($('#foot'),h);
+function setCur(id){S.cur=id;draw();const b=$(`.rail [data-id="${CSS.escape(id||'')}"]`);if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});if(S.step<4)api('cur',{id},1)}
+function go(n){S.step=n;let c=S.cur;if(n==2){c=(sel().find(o=>!o.posed)||sel()[0]||{}).id;if(sel().length)api('begin',{id:c})}if(n==3)c=(sel().find(o=>!o.approved)||sel()[0]||{}).id;if(n==5&&!D.items.some(o=>o.id==c&&isDone(o)))c=(D.items.find(isDone)||{}).id;$('#main').scrollTop=0;setCur(c)}
+function rail(list,flag,k='photo'){return `<div class="card rail">${list.map(o=>{const f=flag(o)||['',o.name];return `<button data-id="${esc(o.id)}" aria-current="${o.id==S.cur}">${ph(o)}<span><b>${esc(o.id)}</b><span class="${f[0]}">${esc(f[1])}</span></span></button>`}).join('')}</div>`}
+const empty=(t,s='Đánh dấu ít nhất một vật trong danh sách.')=>`<div class="card" style="padding:40px;text-align:center"><h2>${t}</h2><p class="mute" style="margin:8px 0 16px">${s}</p><button class="btn main" data-go="1">Về danh sách vật</button></div>`;
+
+function s1(){
+ if(!D.root){main(`<div class="card" style="padding:44px;text-align:center;max-width:620px;margin:40px auto"><h2>Chọn thư mục hiện vật để bắt đầu</h2><p class="mute" style="margin:10px 0 20px">Thư mục cần có file thống kê Word hoặc Excel, và mỗi vật một folder tên theo mã, bên trong có OBJ, MTL và ảnh texture.</p><button class="btn main big" data-a="pick_root">Chọn thư mục</button>${D.msg?`<p class="note bad" style="margin-top:16px">${esc(D.msg)}</p>`:''}</div>`);foot('');return}
+ const n=k=>D.items.filter(o=>k=='all'||kind(o)==k).length,q=S.q.toLowerCase(),rows=D.items.filter(o=>(S.filter=='all'||kind(o)==S.filter)&&(o.id+' '+o.name+' '+o.inv).toLowerCase().includes(q)),can=rows.filter(o=>!o.blocked);
+ main(`<div class="card src"><h3>Thư mục hiện vật</h3><span class="path">${esc(D.root)}</span><span class="row2"><button class="btn" data-a="rescan">Đọc lại</button><button class="btn" data-a="pick_root">Đổi thư mục</button></span>
+ <h3>File thống kê</h3><span class="path">${D.cat?`${esc(D.cat)} <span class="mute">· ${D.ncat} hiện vật có số kiểm kê</span>`:'<span class="tag bad">Chưa có</span>'}</span><span class="row2"><button class="btn" data-a="pick_catalog">${D.cat?'Đổi file':'Chọn file'}</button></span>
+ <h3>Nơi lưu kết quả</h3><span class="path">${esc(D.out)} ${D.sameout?'<span class="mute">· cùng thư mục hiện vật</span>':''}</span><span class="row2">${D.sameout?'':'<button class="btn" data-a="pick_out" data-reset="1">Về thư mục hiện vật</button>'}<button class="btn" data-a="pick_out">Đổi nơi lưu</button></span>
+ <span class="where">Ảnh nằm trong folder của từng vật, DWG trong folder <b>dwg</b>, PDF trong folder <b>pdf</b>.</span></div>
+ ${D.msg?`<div class="note warn" style="margin-bottom:12px">${esc(D.msg)}</div>`:''}
+ <div class="bar">${[['all','Tất cả'],['new','Chưa làm'],['old','Bản cũ'],['lines','Thiếu bản nét'],['info','Thiếu thông tin'],['done','Đã xong']].filter(([k])=>k=='all'||n(k)||k==S.filter).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${S.filter==k}">${t} ${n(k)}</button>`).join('')}<input type="search" id="q" placeholder="Tìm mã hoặc loại hình" aria-label="Tìm" value="${esc(S.q)}"></div>
+ <div class="card tw"><table class="list"><thead><tr><th><input type="checkbox" id="all" aria-label="Chọn tất cả vật đang hiện" ${can.length&&can.every(o=>o.sel)?'checked':''}></th><th></th><th>Ký hiệu</th><th>Loại hình</th><th>Kích thước thống kê (cm)</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+ ${rows.map(o=>`<tr><td>${o.blocked?'':`<input type="checkbox" data-s="${esc(o.id)}" aria-label="Chọn ${esc(o.id)}" ${o.sel?'checked':''} ${o.job=='run'?'disabled':''}>`}</td><td>${ph(o)}</td><td>${esc(o.inv||o.id)}${o.id.includes('_')?` <span class="mute">(${esc(o.id)})</span>`:''}</td><td>${esc(o.name)||'<span class="mute">chưa có</span>'}</td><td>${esc(o.size)||'<span class="mute">không có</span>'}</td><td><span class="tag ${ST[kind(o)][0]}">${ST[kind(o)][1]}</span>${o.blocked?` <span class="small mute">${esc(o.miss)}</span>`:o.job=='err'?' <span class="tag bad">Lỗi khi chạy</span>':!isDone(o)&&o.approved?' <span class="tag acc">Đã duyệt, chờ chạy</span>':''}</td><td><span class="row2">${o.miss?`<button class="btn" data-fill="${esc(o.id)}">${o.blocked?'Bổ sung':'Sửa thông tin'}</button>`:''}${isDone(o)?`<button class="btn" data-open="${esc(o.id)}">Xem kết quả</button>`:''}</span></td></tr>`).join('')||`<tr><td colspan="7" class="mute" style="padding:26px">${D.items.length?'Không có vật nào khớp.':'Thư mục này chưa có folder vật nào chứa file OBJ.'}</td></tr>`}
+ </tbody></table></div>`);
+ const k=sel().length,ow=sel().filter(o=>o.state!='new').length;foot(`<span>${k?`Đã chọn <b>${k}</b> vật`:'Chưa chọn vật nào'}</span>${ow?`<span class="tag warn">${ow} vật đã có kết quả, chạy lại sẽ ghi đè ảnh</span>`:''}<span class="sp"></span><button class="btn main big" data-go="2" ${k?'':'disabled'}>Chọn mặt trước</button>`);
+}
+const locked=o=>o.job=='run'||o.job=='wait'&&D.run=='on';
+function s2(){
+ const o=cur();if(!o){main(empty('Chưa có vật nào để chọn mặt'));foot('');return}S.cur=o.id;
+ const L=sel(),g=o.sug,ok=o.an=='ok',isSug=ok&&o.face==g.face&&atHome(o)&&o.iso==g.iso,lock=locked(o);
+ main(`<div class="work">${rail(L,x=>x.an=='err'?['bad','Lỗi']:x.posed?['ok','Đã chọn mặt']:x.an=='run'?['run','Đang phân tích']:x.an!='ok'?['','Chờ phân tích']:null)}
+ <div class="mid"><div class="card" style="display:flex;flex-direction:column;flex:1;min-height:0"><div class="stage">${ok?`<span class="lab tag acc">Mặt trước</span>${noGL?`<img src="${im(o,fk(o.face))}" alt="Mặt trước đang chọn" style="transform:rotate(${o.roll}deg)">`:'<div data-gl></div>'}`:o.an=='err'?`<div class="wait"><b>Không đọc được vật này</b>${esc(o.err)}<button class="btn" data-a="retry" data-id2="${esc(o.id)}">Thử lại</button></div>`:spin('Đang phân tích hình dáng, khoảng 10 đến 30 giây mỗi vật')}</div>
+ <div class="rot">${[['x','Xoay',['Xoay trái 90°',-90,'Trái 1°',-1,'Phải 1°',1,'Xoay phải 90°',90]],['p','Lật',['Lật lên 90°',90,'Lên 1°',1,'Xuống 1°',-1,'Lật xuống 90°',-90]],['y','Quay',['Quay trái 90°',-90,'Trái 1°',-1,'Phải 1°',1,'Quay phải 90°',90]]].map(([k,t,b],n)=>{const f=i=>`<button class="btn" data-t="${k},${b[i*2+1]}" aria-label="${i%3?t+' ':''}${b[i*2]}" ${ok&&(!n||!noGL)?'':'disabled'}>${b[i*2]}</button>`;return`<h3>${t}</h3>${f(0)}${f(1)}<output id="o${k}">${ok?ang(o,n):''}</output>${f(2)}${f(3)}`}).join('')}</div></div>
+ <div class="faces">${FACES.map((f,i)=>ok?`<button data-face="${f}" aria-pressed="${o.face==f}" aria-label="Mặt ${i+1}"><img src="${im(o,fk(f))}" alt="" style="transform:rotate(${f==g.face?g.roll:0}deg)"><span class="n">${i+1}</span>${f==g.face?'<span class="tag acc">Gợi ý</span>':''}</button>`:'<button class="no" disabled></button>').join('')}</div></div>
+ <aside class="card"><div><h3 style="margin-bottom:6px">Ảnh trong thống kê</h3>${o.photo?ph(o,'class="photo"'):'<p class="mute small">Không có ảnh.</p>'}</div>
+ <dl><dt>Ký hiệu</dt><dd>${esc(o.inv)}</dd><dt>Loại hình</dt><dd>${esc(o.name)}</dd></dl>
+ ${ok?`<div class="note"><b>Vì sao gợi ý mặt này</b><br>${esc(g.why)}</div>`:''}${ok?`<div class="two" style="gap:8px"><button class="btn" id="home" style="padding:8px 4px" ${atHome(o)?'disabled':''}>Về mặt gốc</button><button class="btn" id="sug" style="padding:8px 4px" ${isSug?'disabled':''}>Dùng lại gợi ý</button></div>`:''}
+ ${ok&&!noGL?'<div><h3 style="margin-bottom:6px">Kích thước theo tư thế này</h3><dl><dt>Rộng</dt><dd id="dw"></dd><dt>Cao</dt><dd id="dh"></dd><dt>Dày</dt><dd id="dd"></dd></dl><p class="small mute" style="margin-top:6px">Số này sẽ ghi lên bản vẽ, nghiêng vật thì số đổi theo.</p></div>':''}${ok&&noGL?'<div class="note warn">Máy này không hiện được hình 3D nên chỉ xoay trái, phải.</div>':''}
+ <div><h3 style="margin-bottom:6px">Ảnh iso</h3><div class="seg"><button data-iso="stand" aria-pressed="${o.iso=='stand'}">Vật đứng</button><button data-iso="lay" aria-pressed="${o.iso=='lay'}">Vật nằm</button></div><p class="small mute" style="margin-top:6px">Nằm: mặt trước hướng lên trời, dùng cho nấm và mảnh cong dài.</p></div></aside></div>`);
+ const i=L.indexOf(o),left=L.filter(x=>!x.posed).length;
+ foot(`<button class="btn" data-go="1">Danh sách</button><span class="mute">Vật ${i+1}/${L.length}${left?`, còn ${left} vật chưa chọn`:', đã chọn đủ'}</span><span class="sp"></span><span class="mute small">Phím tắt: <kbd>1</kbd>–<kbd>6</kbd> chọn mặt, <kbd>←</kbd> <kbd>→</kbd> xoay, <kbd>↑</kbd> <kbd>↓</kbd> lật, thêm <kbd>Shift</kbd> để đi 1°, <kbd>Enter</kbd> xác nhận</span><button class="btn main big" id="okpose" ${ok&&!lock?'':'disabled'}>${!left||left==1&&!o.posed?'Dùng mặt này, xem bản nháp':'Dùng mặt này, vật tiếp theo'}</button>`);
+}
+const fresh=o=>o.draft=='ok'&&!o.stale;
+function s3(){
+ const o=cur();if(!o){main(empty('Chưa có bản nháp nào'));foot('');return}S.cur=o.id;
+ const L=sel(),e=S.line?'_l':'',ok=fresh(o),dv=ok?dev(o):0;
+ main(`<div class="work">${rail(L,x=>x.draft=='err'?['bad','Lỗi nháp']:x.approved?['ok','Đã duyệt']:!x.posed?['','Chưa chọn mặt']:fresh(x)?['run','Chờ duyệt']:x.draft=='run'?['','Đang tạo']:['','Chờ tạo nháp'])}
+ <div class="mid"><div style="display:flex;align-items:center;gap:12px"><h2>${esc(o.id)} · ${esc(o.name)}</h2><span style="flex:1"></span><div class="seg"><button data-line="0" aria-pressed="${!S.line}">Ảnh chụp</button><button data-line="1" aria-pressed="${S.line}">Ảnh nét</button></div></div>
+ ${ok?`<div class="views">${VIEWS.map(([k,t])=>`<button data-zoom="${k}${e}" aria-label="Phóng to hình ${t}"><span>${t} <span class="mute" style="position:static;padding:0">_${k}${e}</span></span><img class="${o.fit}" src="${im(o,k+e)}" alt="${t}"></button>`).join('')}</div>`:`<div class="card" style="flex:1;position:relative;margin-top:10px;min-height:300px">${!o.posed?'<div class="wait"><b>Vật này chưa chọn mặt trước</b><button class="btn main" id="back2">Chọn mặt trước</button></div>':o.draft=='err'?`<div class="wait"><b>Không tạo được bản nháp</b>${esc(o.err)}<button class="btn" data-a="retry" data-id2="${esc(o.id)}">Thử lại</button></div>`:spin('Đang tạo bản nháp, khoảng 15 đến 40 giây mỗi vật')}</div>`}</div>
+ <aside class="card">${ok?`<div><h3 style="margin-bottom:6px">So với thống kê (cm)</h3>${o.cmp&&o.cmp.length?`<table class="cmp"><tr><th></th><th>Mô hình</th><th>Thống kê</th><th>Lệch</th></tr>${o.cmp.map(c=>{const p=Math.round((c[1]/c[2]-1)*100);return `<tr><td>${c[0]}</td><td>${num(c[1])}</td><td>${String(c[2]).replace('.',',')}</td><td><span class="tag ${Math.abs(p)>10?'bad':Math.abs(p)>5?'warn':'good'}">${p>0?'+':''}${p}%</span></td></tr>`}).join('')}</table>`:'<p class="small mute">Thống kê không ghi kích thước.</p>'}<p class="small mute" style="margin-top:6px">Kích thước ghi trên bản vẽ: ${[...o.dims].sort((a,b)=>b-a).map(num).join(' × ')} cm</p></div>
+ ${dv>2||o.cmp&&o.cmp.some(c=>c[1]/c[2]<.34)?'<div class="note bad"><b>Có thể sai đơn vị.</b> File OBJ phải tính bằng mm. Hãy kiểm tra trước khi duyệt.</div>':dv>.1?'<div class="note bad"><b>Lệch hơn 10%.</b> Nên đo lại hiện vật hoặc kiểm tra file OBJ. Vẫn có thể duyệt, bản vẽ ghi theo mô hình.</div>':dv>.05?'<div class="note warn">Lệch hơn 5%. Bản vẽ ghi theo mô hình, vật này sẽ vào danh sách cần đo lại.</div>':''}
+ <div><h3 style="margin-bottom:6px">Nhìn nhanh trước khi duyệt</h3><p class="small mute">Mặt trước đúng, vật đứng thẳng, thước không chạm vật. Bấm vào hình để phóng to.</p></div>`:''}${ph(o,'class="photo"')}</aside></div>`);
+ const n=L.filter(x=>x.approved).length,run=o.job=='run'||o.job=='wait'&&D.run=='on';
+ foot(`<button class="btn" id="back2" ${run?'disabled':''}>Chọn lại mặt</button><span class="mute">Đã duyệt ${n}/${L.length} vật</span><span class="sp"></span>${n&&n<L.length?`<button class="btn big" data-go="4">Chạy ${n} vật đã duyệt</button>`:''}${n==L.length?'<button class="btn main big" data-go="4">Sang bước chạy</button>':o.approved?'<button class="btn main big" id="nextd">Vật chưa duyệt tiếp theo</button>':`<button class="btn main big" id="okdraft" ${ok?'':'disabled'}>Duyệt vật này <kbd>Enter</kbd></button>`}`);
+}
+const PE=[0,.7,.74,.84,.93];
+function s4(){
+ const L=sel().filter(o=>o.approved);if(!L.length){main(empty('Chưa có vật nào được duyệt','Chọn mặt trước và duyệt bản nháp trước khi chạy.'));foot('');return}
+ const tot=L.reduce((a,o)=>a+(o.job=='err'?1:o.prog),0)/L.length,dn=L.filter(o=>o.job=='done').length,er=L.filter(o=>o.job=='err').length,rest=L.length-dn-er,on=D.run=='on'||D.run=='stopping',m=Math.max(1,Math.round(D.left/60));
+ main(`<div class="run"><div class="card total"><h2>${!rest&&!on?er?`Đã chạy hết, ${er} vật lỗi`:'Đã xong tất cả':D.run=='stopping'?'Sẽ dừng sau khi xong vật đang làm':on?'Đang chạy':D.run=='pause'?'Đang tạm dừng':`Sẵn sàng chạy ${rest} vật`}</h2><div class="track"><div style="width:${tot*100}%"></div></div><p class="mute">${dn}/${L.length} vật xong${rest?`, còn khoảng ${on?(m>90?(m/60).toFixed(1).replace('.',',')+' giờ':m+' phút'):Math.max(1,Math.round(rest*2.7))+' phút'}`:''}</p>
+ <label style="display:flex;gap:9px;margin-top:12px"><input type="checkbox" id="awake" ${D.awake?'checked':''} ${on?'disabled':''}> Giữ máy không ngủ trong lúc chạy</label></div>
+ <div class="card">${L.map(o=>`<div class="job"><img src="${o.draft=='ok'?im(o,'f'):im(o,'photo')}" alt="" loading="lazy"><div><b>${esc(o.inv)}</b><br><span class="mute small">${esc(o.name)}</span></div><div class="steps">${D.phases.map((t,i)=>`<span class="tag ${o.job=='done'||o.job&&i<o.phase&&o.prog?'good':o.job=='run'&&i==o.phase?'acc':o.job=='err'&&i==o.phase?'bad':''}">${t}</span>`).join('')}</div><div style="text-align:right">${o.job=='done'?'<span class="tag good">Đã xong</span>':o.job=='run'?Math.round(o.prog*100)+'%':o.job=='err'?`<button class="btn" data-a="retry" data-id2="${esc(o.id)}">Chạy lại</button>`:'<span class="mute">Chờ</span>'}</div>${o.job=='err'?`<div class="er">${esc(o.jerr)}</div>`:''}</div>`).join('')}</div>
+ <p class="small mute" style="margin-top:12px">Vật nào lỗi thì app ghi lại lý do rồi chạy tiếp vật sau. Đóng cửa sổ trong lúc chạy, app vẫn chạy cho xong; mở lại để xem tiếp. Bản vẽ cũ được giữ trong folder .hienvat\\ban_cu.</p></div>`);
+ foot(`<button class="btn" data-go="3">Bản nháp</button><span class="sp"></span>${dn?`<button class="btn ${rest||on?'':'main'} big" data-go="5">Xem kết quả</button>`:''}${on?`<button class="btn big" data-a="pause" ${D.run=='stopping'?'disabled':''}>Tạm dừng</button>`:rest?`<button class="btn main big" id="start">${D.run=='pause'?'Chạy tiếp':'Bắt đầu chạy'}</button>`:''}`);
+}
+function s5(){
+ const L=D.items.filter(isDone),o=L.find(x=>x.id==S.cur)||L[0];if(!o){main(empty('Chưa có kết quả','Kết quả hiện ở đây sau khi chạy xong.'));foot('');return}S.cur=o.id;
+ const bad=L.filter(x=>dev(x)>.05),l=S.sheet=='net';
+ main(`<div class="res">${rail(L,x=>dev(x)>.05?['bad','Lệch kích thước']:null)}
+ <div class="card mid"><div class="head"><h2>${esc(o.inv||o.id)}</h2><div class="seg"><button data-sheet="anh" aria-pressed="${!l}">Bản ảnh</button><button data-sheet="net" aria-pressed="${l}">Bản nét</button></div>${dev(o)>.05?'<span class="tag warn">Kích thước lệch thống kê</span>':''}<span style="flex:1"></span><button class="btn" data-op="pdf">Mở PDF</button><button class="btn" data-op="dwg">Mở DWG</button><button class="btn" data-op="img">Mở folder ảnh</button></div>
+ <div class="sheet"><iframe title="Bản vẽ ${esc(o.id)}" data-src="/pdf/${encodeURIComponent(o.id)}/${S.sheet}.pdf?t=${o.ts}#toolbar=0&navpanes=0&view=Fit"></iframe></div></div></div>`);
+ const fr=$('.sheet iframe');if(fr.dataset.src){const b=fr.getBoundingClientRect();fr.src=fr.dataset.src+'&zoom='+Math.max(20,Math.floor(Math.min((b.width-24)/1587,(b.height-16)/1123)*100));delete fr.dataset.src}
+ const un=L.filter(x=>!x.cmp).length;foot(`<button class="btn" data-go="1">Danh sách vật</button><span>${bad.length?`<b>${bad.length}</b> vật lệch kích thước trên 5%, nên đo lại`:un?'':'Không có vật nào lệch kích thước trên 5%'}${un?` <span class="mute">${un} vật làm trước đây chưa có số liệu so sánh</span>`:''}</span><span class="sp"></span>${bad.length?'<button class="btn" data-a="export">Xuất danh sách lệch</button>':''}<button class="btn" data-op="dwgdir">Mở folder dwg</button><button class="btn main big" data-op="pdfdir">Mở folder pdf</button>`);
+}
+function nav(){const a=sel(),c=[a.length,a.filter(o=>o.posed).length+'/'+a.length,a.filter(o=>o.approved).length+'/'+a.length,D.run=='on'?'…':'',D.items.filter(isDone).length];
+ put($('#nav'),['Danh sách vật','Chọn mặt trước','Duyệt nháp','Chạy','Kết quả'].map((t,i)=>`<button data-go="${i+1}" ${S.step==i+1?'aria-current="step"':''}>${t}${c[i]!==''?`<i>${c[i]}</i>`:''}</button>`).join(''))}
+function draw(){if(act)return;nav();[s1,s2,s3,s4,s5][S.step-1]();if(S.step==2)show3d()}
+// ---------- 3D view of the chosen face. Screen axes: x towards the viewer, y to the right, z up ----------
+const RD=Math.PI/180,mul=(a,b)=>a.map((_,i)=>{const r=(i/3|0)*3,c=i%3;return a[r]*b[c]+a[r+1]*b[c+3]+a[r+2]*b[c+6]}),tr=a=>[0,3,6,1,4,7,2,5,8].map(i=>a[i]);
+const turn={x(d){const c=Math.cos(-d*RD),s=Math.sin(-d*RD);return[1,0,0,0,c,-s,0,s,c]},p(d){const c=Math.cos(-d*RD),s=Math.sin(-d*RD);return[c,0,s,0,1,0,-s,0,c]},y(d){const c=Math.cos(d*RD),s=Math.sin(d*RD);return[c,-s,0,s,c,0,0,0,1]}};
+function base(f){const a=+f[1],n=[0,0,0],u=[0,0,0];n[a]=f[0]=='-'?-1:1;u[a!=1?1:0]=1;return[...n,u[1]*n[2]-u[2]*n[1],u[2]*n[0]-u[0]*n[2],u[0]*n[1]-u[1]*n[0],...u]}
+const mat=o=>mul(turn.x(o.roll),mul(turn.p(-(o.pitch||0)),mul(turn.y(o.yaw||0),base(o.face))));      // same order as pose_matrices in hv_math.py
+function split(M,face){const Q=mul(M,tr(base(face))),p=Math.asin(Math.max(-1,Math.min(1,Q[2]))),flat=Math.cos(p)<1e-7;return{roll:(flat?-Math.atan2(Q[7],Q[4]):Math.atan2(Q[5],Q[8]))/RD,pitch:p/RD,yaw:flat?0:Math.atan2(-Q[1],Q[0])/RD}}
+const wrap=d=>((d+180)%360+360)%360-180,cnt=o=>o.cnt||[o.roll,-(o.pitch||0),o.yaw||0],ang=(o,n)=>{let v=Math.round(wrap(cnt(o)[n]));if(v==-180)v=180;return(v?(n==1?'↓↑':'←→')[v>0?1:0]+' ':'')+Math.abs(v)+'°'};
+const home=o=>({face:o.face,roll:o.face==o.sug.face?o.sug.roll:0,pitch:0,yaw:0,cnt:null}),atHome=o=>!(o.pitch||o.yaw)&&Math.abs(wrap(o.roll-home(o).roll))<1e-6;
+const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','Mặt trước đang chọn, kéo chuột để xoay');const gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});let noGL=!gl,prog,V=null,want='',act=null;
+cv.addEventListener('webglcontextlost',()=>{noGL=true;V=null;stopAct();draw()});
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};prog=gl.createProgram();
+ gl.attachShader(prog,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec2 u;uniform mat3 m;uniform vec2 s;uniform vec3 o;uniform vec4 w;uniform float dz;varying vec2 v;void main(){vec3 q=p*m-o;v=u*w.zw+w.xy;gl_Position=vec4(q.y*s.x,q.z*s.y,-q.x*dz,1.);}'));
+ gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb,1.);}'));gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true)}
+const U=n=>gl.getUniformLocation(prog,n);
+async function load3d(o){const k=o.id+'|'+o.vt;if(want==k)return;want=k;const u=f=>`/view/${encodeURIComponent(o.id)}/${f}?t=${o.vt}`;
+ try{const[j,b]=await Promise.all([fetch(u('view.json')).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(u('view.bin')).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})]);
+  const im=await Promise.all(j.groups.map(g=>g.tex?new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u(g.tex)}):null));if(want!=k)return;
+  if(V){gl.deleteBuffer(V.buf);V.tex.forEach(t=>gl.deleteTexture(t))}
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,b,gl.STATIC_DRAW);for(const[n,c,t,f]of[['p',3,gl.SHORT,0],['u',2,gl.UNSIGNED_SHORT,6]]){const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,t,true,10,f)}
+  const tex=j.groups.map((g,i)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);if(im[i])gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im[i]);else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([...g.col.map(c=>c*255),255]));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return t});
+  let R=0;for(let i=0;i<j.pts.length;i+=3)R=Math.max(R,Math.hypot(j.pts[i],j.pts[i+1],j.pts[i+2]));V={k,buf,tex,j,R};show3d()}
+ catch(e){if(want==k){want='';toast('Không tải được hình 3D của vật này, hãy bấm sang vật khác rồi quay lại')}}}
+function box(M){const P=V.j.pts,lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<P.length;i+=3)for(let r=0;r<3;r++){const q=M[r*3]*P[i]+M[r*3+1]*P[i+1]+M[r*3+2]*P[i+2];if(q<lo[r])lo[r]=q;if(q>hi[r])hi[r]=q}return[lo,hi]}
+function show3d(){const o=act?act.o:cur(),h=$('.stage [data-gl]');if(S.step!=2||!o||!h||noGL)return;if(cv.parentNode!=h)h.appendChild(cv);if(!V||V.k!=o.id+'|'+o.vt){cv.style.visibility='hidden';load3d(o);return}cv.style.visibility='';
+ const r=h.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),e=Math.max(1,Math.round(r.height*d));if(cv.width!=w||cv.height!=e){cv.width=w;cv.height=e}
+ const M=act?act.M:mat(o),b=box(M),z=.95/V.R,a=w/e;gl.viewport(0,0,w,e);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix3fv(U('m'),false,M.map(v=>v*V.j.k));gl.uniform3f(U('o'),...b[0].map((l,i)=>(l+b[1][i])/2));gl.uniform4f(U('w'),...V.j.uv);
+ gl.uniform2f(U('s'),a>1?z/a:z,a>1?z:z*a);gl.uniform1f(U('dz'),.9/V.R);let f=0;V.j.groups.forEach((g,i)=>{gl.bindTexture(gl.TEXTURE_2D,V.tex[i]);gl.drawArrays(gl.TRIANGLES,f,g.n);f+=g.n});
+ const D=b[0].map((l,i)=>num((b[1][i]-l)/10)+' cm');[['#dw',1],['#dh',2],['#dd',0]].forEach(([q,i])=>{const x=$(q);if(x)x.textContent=D[i]});if(act)['x','p','y'].forEach((k,n)=>$('#o'+k).textContent=ang({cnt:act.c},n))}
+addEventListener('resize',()=>show3d());
+const canTurn=()=>{const o=cur();return S.step==2&&o&&o.an=='ok'&&!noGL&&V&&V.k==o.id+'|'+o.vt&&!locked(o)?o:null};
+function step(k,d){const n='xpy'.indexOf(k);act.M=mul(turn[k](d),act.M);act.c[n]+=d;act.on=1;show3d()}
+function begin(o){act={o,M:mat(o),c:[...cnt(o)],on:0}}
+function stopAct(){const a=act;act=null;if(a){clearTimeout(a.tm);if(a.on)pose({...split(a.M,a.o.face),cnt:a.c.map(wrap)});else draw()}}
+function by(k,d){const o=cur();if(!o||o.an!='ok'||act)return;if(locked(o)){toast('Vật này đang chạy, chưa đổi được');return}const c=[...cnt(o)];c['xpy'.indexOf(k)]+=d;pose(k=='x'?{roll:o.roll+d,cnt:c.map(wrap)}:{...split(mul(turn[k](d),mat(o)),o.face),cnt:c.map(wrap)})}
+// press and hold a 1 degree button to keep turning; the click that follows is ignored
+let held=0;addEventListener('pointerdown',e=>{held=0;const b=e.target.closest&&e.target.closest('[data-t]'),o=b&&!b.disabled&&e.button==0&&!act&&canTurn();if(!o)return;const[k,d]=b.dataset.t.split(',');if(Math.abs(d)!=1)return;begin(o);const f=()=>{if(!act)return;held=1;step(k,+d);act.tm=setTimeout(f,45)};act.tm=setTimeout(f,350)},true);
+for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>stopAct(),true);
+cv.addEventListener('pointerdown',e=>{const o=e.button==0&&!act&&canTurn();if(!o)return;begin(o);act.at=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!act||!act.at)return;const dx=(e.clientX-act.at[0])*.35,dy=(act.at[1]-e.clientY)*.35;if(!dx&&!dy)return;act.at=[e.clientX,e.clientY];if(dx)step('y',dx);if(dy)step('p',dy)});
+const pz=o=>({id:o.id,face:o.face,roll:o.roll,pitch:o.pitch,yaw:o.yaw,cnt:o.cnt,iso:o.iso});
+function pose(ch){const o=cur();if(!o||o.an!='ok')return;Object.assign(o,ch,{posed:false,approved:false});draw();api('pose',{...pz(o)})}
+async function okPose(){const o=cur();if(!o||o.an!='ok'||$('#okpose').disabled)return;o.posed=true;const p=api('pose',{...pz(o),ok:true}),n=sel().find(x=>!x.posed);if(n)setCur(n.id);else go(3);await p}
+async function okDraft(){const o=cur();if(!o||!fresh(o)||o.approved)return;o.approved=true;const p=api('approve',{id:o.id}),n=sel().find(x=>!x.approved&&fresh(x))||sel().find(x=>!x.approved);if(n)setCur(n.id);else draw();await p}
+function cfg(){const f=D.opt.frame,F=(k,t)=>`<label class="f">${t}<input name="${k}" maxlength="120" value="${esc(f[k])}"></label>`,op=(v,c)=>v.map(([x,t])=>`<option value="${x}" ${x==c?'selected':''}>${t}</option>`).join(''),tool=(n,p,k)=>`<p class="small"><span class="tag ${p?'good':'bad'}">${p?'Đã tìm thấy':'Chưa tìm thấy'}</span> ${n} <span class="mute">${esc(p)}</span> ${p?'':`<button type="button" class="btn" data-a="tool" data-kind="${k}">Chỉ đường dẫn</button>`}</p>`;
+ $('#fcfg').innerHTML=`<h2>Cài đặt</h2><h3>Khung tên, dùng cho mọi bản vẽ của thư mục này</h3><div class="two">${F('project','Dự án')}${F('item','Hạng mục')}${F('place1','Địa điểm, dòng 1')}${F('place2','Địa điểm, dòng 2')}${F('title1','Tên bản vẽ, dòng 1')}${F('title2','Tên bản vẽ, dòng 2')}${F('investor','Đơn vị đầu tư')}${F('director','Giám đốc')}${F('lead','Chủ trì thực hiện')}${F('maker','Người thực hiện')}${F('quality','Quản lý chất lượng')}</div><p class="small mute">Bốn ô chữ ký luôn để trống, chỉ in tên.</p>
+ <h3>Hình ảnh</h3><div class="two"><label class="f">Độ sáng<select name="bright">${op([[.8,'Tối hơn'],[1,'Vừa'],[1.25,'Sáng hơn']],D.opt.bright)}</select></label><label class="f">Độ đậm ảnh nét<select name="line">${op([[5,'Như setcam'],[9,'Đậm hơn'],[14,'Rất đậm']],D.opt.line)}</select></label></div><p class="small mute">Đổi độ sáng hoặc độ đậm nét thì các bản nháp chưa chạy sẽ được tạo lại và cần duyệt lại.</p>
+ <h3>Phần mềm trên máy</h3>${tool('Blender',D.blender,'blender')}${tool('AutoCAD',D.accore,'accore')}
+ <h3>File tạm</h3><p class="small"><button type="button" class="btn" data-a="clean">Dọn file tạm của các vật không chọn</button></p>
+ <div class="acts"><button class="btn" value="x">Đóng</button><button class="btn main" value="ok">Lưu cài đặt</button></div>`;$('#dcfg').returnValue='';$('#dcfg').showModal()}
+let fillId;function fill(id){fillId=id;const o=D.items.find(x=>x.id==id);$('#finfo').innerHTML=`<h2>Bổ sung thông tin cho ${esc(id)}</h2><p class="mute">${esc(o.miss)}. Hai ô dưới đây sẽ được ghi vào khung tên.</p><div class="two"><label class="f">Ký hiệu di vật<input name="inv" value="${esc(o.inv||id)}"></label><label class="f">Loại hình<input name="name" value="${esc(o.name)}" placeholder="Ví dụ: Di cốt người"></label></div><div class="acts"><button class="btn" value="x">Hủy</button><button class="btn main" value="ok">Lưu</button></div>`;$('#dinfo').returnValue='';$('#dinfo').showModal()}
+let busy=0;
+document.addEventListener('click',async e=>{const b=e.target.closest('button,input[type=checkbox]');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.go)go(+d.go);
+ else if(d.a){if(busy)return;busy=1;if(/^pick|tool/.test(d.a))toast('Cửa sổ chọn đang mở…',1500);if(d.a=='rescan'||d.a=='clean')toast('Đang đọc lại thư mục…');const r=await api(d.a,{id:d.id2,reset:!!d.reset,kind:d.kind});busy=0;if(r&&d.a=='tool'){$('#dcfg').close();cfg()}if(r&&d.a=='pick_root'){S.filter='all';S.q='';draw()}if(r&&d.a=='clean')toast('Đã dọn file tạm')}
+ else if(d.op)api('open',{what:d.op,id:['dwgdir','pdfdir'].includes(d.op)?'':S.cur,line:S.sheet=='net'})
+ else if(d.f){S.filter=d.f;draw()}
+ else if(d.s){D.items.find(x=>x.id==d.s).sel=b.checked;api('select',{ids:[d.s],on:b.checked})}
+ else if(b.id=='all'){const q=S.q.toLowerCase();api('select',{ids:D.items.filter(o=>!o.blocked&&(S.filter=='all'||kind(o)==S.filter)&&(o.id+' '+o.name+' '+o.inv).toLowerCase().includes(q)).map(o=>o.id),on:b.checked})}
+ else if(d.fill)fill(d.fill);else if(d.open){S.step=5;setCur(d.open)}else if(d.id)setCur(d.id);
+ else if(d.face)pose(home({...cur(),face:d.face}));else if(b.id=='home')pose(home(cur()))
+ else if(d.t){if(held){held=0;return}const[k,v]=d.t.split(',');by(k,+v)}else if(d.iso)pose({iso:d.iso});else if(b.id=='sug'){const g=cur().sug;pose({...home({...cur(),face:g.face}),iso:g.iso})}
+ else if(b.id=='okpose')okPose();else if(b.id=='okdraft')okDraft();else if(b.id=='nextd'){const n=sel().find(x=>!x.approved);n&&setCur(n.id)}
+ else if(b.id=='back2'){const c=S.cur;S.step=2;setCur(c);api('begin',{id:c})}
+ else if(d.line){S.line=d.line=='1';draw()}else if(d.zoom){$('#zoom img').src=im(cur(),d.zoom);$('#zoom').showModal()}
+ else if(b.id=='start')api('run',{awake:$('#awake').checked});else if(d.sheet){S.sheet=d.sheet;draw()}else if(b.id=='cfg'){D.root?cfg():toast('Hãy chọn thư mục hiện vật trước')}});
+$('#zoom').addEventListener('click',()=>$('#zoom').close());
+$('#dcfg').addEventListener('close',async()=>{if($('#dcfg').returnValue!='ok')return;const f=new FormData($('#fcfg')),fr={};for(const[k,v]of f)if(k!='bright'&&k!='line')fr[k]=v;if(await api('options',{bright:+f.get('bright'),line:+f.get('line'),frame:fr}))toast('Đã lưu cài đặt')});
+$('#dinfo').addEventListener('close',async()=>{if($('#dinfo').returnValue!='ok')return;const f=new FormData($('#finfo'));if(await api('info',{id:fillId,name:f.get('name'),inv:f.get('inv')}))toast('Đã lưu thông tin')});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;draw()}});
+document.addEventListener('keydown',e=>{if($('dialog[open]')||e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey||(e.key=='Enter'&&e.target.matches('button:not([data-face]):not([data-t]):not([data-id])')))return;
+ if(S.step==2&&cur()){if(e.key>='1'&&e.key<='6'){const b=$$('.faces [data-face]')[e.key-1];b&&b.click()}else if(e.key.startsWith('Arrow')){e.preventDefault();const[k,v]={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['p',1],ArrowDown:['p',-1]}[e.key];if(k=='x'||!noGL)by(k,v*(e.shiftKey?1:90))}else if(e.key=='Enter'){e.preventDefault();okPose()}}
+ else if(S.step==3&&cur()&&e.key=='Enter'){e.preventDefault();sel().every(o=>o.approved)?go(4):okDraft()}});
+draw();poll();
+</script>
+</body>
+</html>
